@@ -10,10 +10,10 @@ jobs:
       - run: pip install -r workflow-service/requirements.txt -r vision-service/requirements-lite.txt
       - name: Workflow tests
         working-directory: workflow-service
-        run: pytest tests
+        run: python -m pytest tests
       - name: Vision tests
         working-directory: vision-service
-        run: pytest tests
+        run: python -m pytest tests
   node:
     runs-on: windows-latest
     steps:
