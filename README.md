@@ -111,4 +111,4 @@ python workflow-service/cli.py run examples/v2-nested-location.workflow.json
 
 脚本沙箱用于降低导入不可信流程的风险，但不应被视为强对抗安全边界。高风险环境应在低权限 Windows 账户、容器或虚拟机中运行执行引擎。只读策略是产品层策略，无法阻止拥有源码或本机管理员权限的用户修改程序。
 
-License: AGPL-3.0-or-later。
+License: MIT。

@@ -2,7 +2,7 @@
   "project": "Mixed-RPA",
   "version": "2.0.0",
   "releaseDate": "2026-08-03",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "schemaVersion": "2.0",
   "fileCount": 99,
   "manifestNote": "DELIVERY_MANIFEST.json is excluded from its own hash list.",
