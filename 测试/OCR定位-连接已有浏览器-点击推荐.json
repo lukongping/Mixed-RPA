@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "OCR定位-连接已有浏览器-点击推荐",
+  "workflowId": "8f3fed21-1f05-4931-af4b-6cf9b52329e7",
+  "createTime": "2026-08-04T10:54:21.145Z",
+  "updateTime": "2026-08-04T10:54:21.145Z",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "start",
+      "name": "开始",
+      "config": {},
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser_action",
+      "name": "连接已有浏览器",
+      "config": {
+        "action": "start",
+        "attachMode": true,
+        "cdpEndpoint": "http://127.0.0.1:9222"
+      },
+      "position": {
+        "x": 320,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n3",
+      "type": "delay",
+      "name": "等2秒",
+      "config": {
+        "milliseconds": 2000
+      },
+      "position": {
+        "x": 540,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4",
+      "type": "loop",
+      "name": "循环点击",
+      "config": {
+        "mode": "count",
+        "count": 100
+      },
+      "position": {
+        "x": 760,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4-1",
+      "type": "ocr_locate",
+      "name": "OCR找推荐并点击",
+      "config": {
+        "action": "click",
+        "roiMode": "window",
+        "globalSearch": false,
+        "ocrParam": {
+          "targetText": "推荐",
+          "matchMode": "contains",
+          "language": "ch",
+          "resultIndex": 0,
+          "minConfidence": 0.7
+        },
+        "sortStrategy": "top_down",
+        "clickOffsetX": 0,
+        "clickOffsetY": 0,
+        "mouseCurve": true,
+        "randomDelay": true,
+        "pressDurationMinMs": 35,
+        "pressDurationMaxMs": 130,
+        "adaptiveVision": true,
+        "annotate": false,
+        "outputVariable": "visionResult",
+        "roi": {
+          "relative_rx": 1680,
+          "relative_ry": 723,
+          "width": 396,
+          "height": 160
+        }
+      },
+      "position": {
+        "x": 491.9091636916936,
+        "y": 295.4179540766919
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4-2",
+      "type": "delay",
+      "name": "随机间隔时间",
+      "config": {
+        "milliseconds": 10000,
+        "mode": "random",
+        "minMilliseconds": 2000,
+        "maxMilliseconds": 6000
+      },
+      "position": {
+        "x": 1003.4984184603093,
+        "y": 148.35641460280584
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "18c2dc3d-badd-4880-80fa-8680de0a0e6c",
+      "type": "ocr_locate",
+      "name": "OCR找到取消推荐并点击",
+      "config": {
+        "action": "click",
+        "globalSearch": false,
+        "ocrParam": {
+          "targetText": "确定",
+          "matchMode": "contains"
+        },
+        "roi": {
+          "relative_rx": 3077,
+          "relative_ry": 940,
+          "width": 503,
+          "height": 74
+        }
+      },
+      "position": {
+        "x": 879.4804200384182,
+        "y": 306.85855090140643
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "type": "browser_action",
+      "name": "下滑视频",
+      "config": {
+        "action": "scroll_wheel",
+        "url": "https://example.com",
+        "preActionDelay": {
+          "enabled": false,
+          "minMs": 100,
+          "maxMs": 300
+        },
+        "wheelDeltaY": -10,
+        "wheelDeltaX": 0,
+        "clickOffsetX": 0,
+        "clickOffsetY": 0,
+        "mouseCurve": true,
+        "mouseCursorPosition": "window_center",
+        "window": {
+          "title": "抖音 - Google Chrome",
+          "className": ""
+        },
+        "interactionMode": "system"
+      },
+      "position": {
+        "x": 1304.2871181453252,
+        "y": 277.1460366433407
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "type": "delay",
+      "name": "延时",
+      "config": {
+        "mode": "random",
+        "milliseconds": 1000,
+        "minMilliseconds": 1000,
+        "maxMilliseconds": 2500
+      },
+      "position": {
+        "x": 684.5,
+        "y": 306
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "fe3d82ae-05e2-4b7d-83ba-305ed8ffa8d3",
+      "type": "delay",
+      "name": "延时",
+      "config": {
+        "mode": "random",
+        "milliseconds": 1000,
+        "minMilliseconds": 1000,
+        "maxMilliseconds": 2500
+      },
+      "position": {
+        "x": 1117,
+        "y": 307
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "source": "start-1",
+      "target": "n2"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n4-1",
+      "sourceHandle": "body"
+    },
+    {
+      "id": "e6",
+      "source": "n4-2",
+      "target": "n4"
+    },
+    {
+      "id": "xy-edge__7cca5348-f3a4-4b8f-89f1-8c216e91f949success-n4-2",
+      "source": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "target": "n4-2",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "xy-edge__n4-1success-208ff5be-f0d7-4946-a5ad-037536baac06",
+      "source": "n4-1",
+      "target": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "xy-edge__208ff5be-f0d7-4946-a5ad-037536baac06success-18c2dc3d-badd-4880-80fa-8680de0a0e6c",
+      "source": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "target": "18c2dc3d-badd-4880-80fa-8680de0a0e6c",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "xy-edge__18c2dc3d-badd-4880-80fa-8680de0a0e6csuccess-fe3d82ae-05e2-4b7d-83ba-305ed8ffa8d3",
+      "source": "18c2dc3d-badd-4880-80fa-8680de0a0e6c",
+      "target": "fe3d82ae-05e2-4b7d-83ba-305ed8ffa8d3",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "xy-edge__fe3d82ae-05e2-4b7d-83ba-305ed8ffa8d3success-7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "source": "fe3d82ae-05e2-4b7d-83ba-305ed8ffa8d3",
+      "target": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "sourceHandle": "success"
+    }
+  ],
+  "globalVars": {},
+  "variableTypes": {},
+  "config": {
+    "defaultVisionOrder": [
+      "ocr",
+      "orb"
+    ],
+    "browserHeadless": false,
+    "maxSteps": 10000
+  },
+  "assetManifest": {},
+  "metadata": {}
+}

@@ -1,0 +1,967 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mixed-RPA Vision Service",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models/status": {
+      "get": {
+        "summary": "Models Status",
+        "operationId": "models_status_models_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models/install": {
+      "post": {
+        "summary": "Models Install",
+        "operationId": "models_install_models_install_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/capture_roi": {
+      "post": {
+        "summary": "Cap",
+        "operationId": "cap_capture_roi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Capture"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ocr/scan": {
+      "post": {
+        "summary": "Ocr",
+        "operationId": "ocr_ocr_scan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ocr"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ocr/unload": {
+      "post": {
+        "summary": "Unload Ocr",
+        "operationId": "unload_ocr_ocr_unload_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orb/match": {
+      "post": {
+        "summary": "Orb",
+        "operationId": "orb_orb_match_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Orb"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/input/click": {
+      "post": {
+        "summary": "Inp",
+        "operationId": "inp_input_click_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Click"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/input/hover": {
+      "post": {
+        "summary": "Inp Hover",
+        "operationId": "inp_hover_input_hover_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Hover"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/input/drag": {
+      "post": {
+        "summary": "Inp Drag",
+        "operationId": "inp_drag_input_drag_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Drag"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/input/key": {
+      "post": {
+        "summary": "Key",
+        "operationId": "key_input_key_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/window/rect": {
+      "post": {
+        "summary": "Rect",
+        "operationId": "rect_window_rect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Window"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Capture": {
+        "properties": {
+          "roi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Roi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "roiMode": {
+            "type": "string",
+            "enum": [
+              "window",
+              "screen",
+              "global"
+            ],
+            "title": "Roimode",
+            "default": "window"
+          },
+          "globalSearch": {
+            "type": "boolean",
+            "title": "Globalsearch",
+            "default": false
+          },
+          "excludeRois": {
+            "items": {
+              "$ref": "#/components/schemas/ExcludeRoi"
+            },
+            "type": "array",
+            "title": "Excluderois"
+          }
+        },
+        "type": "object",
+        "title": "Capture"
+      },
+      "Click": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "button": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right",
+              "middle"
+            ],
+            "title": "Button",
+            "default": "left"
+          },
+          "curve": {
+            "type": "boolean",
+            "title": "Curve",
+            "default": true
+          },
+          "randomDelay": {
+            "type": "boolean",
+            "title": "Randomdelay",
+            "default": true
+          },
+          "pressDurationMinMs": {
+            "type": "integer",
+            "title": "Pressdurationminms",
+            "default": 35
+          },
+          "pressDurationMaxMs": {
+            "type": "integer",
+            "title": "Pressdurationmaxms",
+            "default": 130
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "Click"
+      },
+      "Drag": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "endX": {
+            "type": "integer",
+            "title": "Endx"
+          },
+          "endY": {
+            "type": "integer",
+            "title": "Endy"
+          },
+          "curve": {
+            "type": "boolean",
+            "title": "Curve",
+            "default": true
+          },
+          "durationMs": {
+            "type": "integer",
+            "title": "Durationms",
+            "default": 800
+          },
+          "steps": {
+            "type": "integer",
+            "title": "Steps",
+            "default": 30
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "endX",
+          "endY"
+        ],
+        "title": "Drag"
+      },
+      "ExcludeRoi": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X",
+            "default": 0
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y",
+            "default": 0
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "coordinateSpace": {
+            "type": "string",
+            "enum": [
+              "roi",
+              "screen",
+              "window"
+            ],
+            "title": "Coordinatespace",
+            "default": "roi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "width",
+          "height"
+        ],
+        "title": "ExcludeRoi"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Hover": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "curve": {
+            "type": "boolean",
+            "title": "Curve",
+            "default": true
+          },
+          "durationMs": {
+            "type": "integer",
+            "title": "Durationms",
+            "default": 500
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "Hover"
+      },
+      "KeyInput": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "default": ""
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "intervalMinMs": {
+            "type": "integer",
+            "title": "Intervalminms",
+            "default": 20
+          },
+          "intervalMaxMs": {
+            "type": "integer",
+            "title": "Intervalmaxms",
+            "default": 80
+          }
+        },
+        "type": "object",
+        "title": "KeyInput"
+      },
+      "Ocr": {
+        "properties": {
+          "roi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Roi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "roiMode": {
+            "type": "string",
+            "enum": [
+              "window",
+              "screen",
+              "global"
+            ],
+            "title": "Roimode",
+            "default": "window"
+          },
+          "globalSearch": {
+            "type": "boolean",
+            "title": "Globalsearch",
+            "default": false
+          },
+          "excludeRois": {
+            "items": {
+              "$ref": "#/components/schemas/ExcludeRoi"
+            },
+            "type": "array",
+            "title": "Excluderois"
+          },
+          "targetText": {
+            "type": "string",
+            "title": "Targettext"
+          },
+          "matchMode": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "contains",
+              "regex"
+            ],
+            "title": "Matchmode",
+            "default": "contains"
+          },
+          "resultIndex": {
+            "type": "integer",
+            "title": "Resultindex",
+            "default": 0
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "ch"
+          },
+          "preprocess": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Preprocess"
+          },
+          "customDictionary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Customdictionary"
+          },
+          "dictionaryThreshold": {
+            "type": "number",
+            "title": "Dictionarythreshold",
+            "default": 0.82
+          },
+          "sortStrategy": {
+            "type": "string",
+            "enum": [
+              "top_down",
+              "left_right",
+              "center"
+            ],
+            "title": "Sortstrategy",
+            "default": "top_down"
+          },
+          "colorMode": {
+            "type": "string",
+            "enum": [
+              "color",
+              "grayscale"
+            ],
+            "title": "Colormode",
+            "default": "color"
+          },
+          "annotate": {
+            "type": "boolean",
+            "title": "Annotate",
+            "default": false
+          },
+          "minConfidence": {
+            "type": "number",
+            "title": "Minconfidence",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "targetText"
+        ],
+        "title": "Ocr"
+      },
+      "Orb": {
+        "properties": {
+          "roi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Roi"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "roiMode": {
+            "type": "string",
+            "enum": [
+              "window",
+              "screen",
+              "global"
+            ],
+            "title": "Roimode",
+            "default": "window"
+          },
+          "globalSearch": {
+            "type": "boolean",
+            "title": "Globalsearch",
+            "default": false
+          },
+          "excludeRois": {
+            "items": {
+              "$ref": "#/components/schemas/ExcludeRoi"
+            },
+            "type": "array",
+            "title": "Excluderois"
+          },
+          "templateBase64": {
+            "type": "string",
+            "title": "Templatebase64"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold",
+            "default": 0.7
+          },
+          "maxFeature": {
+            "type": "integer",
+            "title": "Maxfeature",
+            "default": 800
+          },
+          "resultIndex": {
+            "type": "integer",
+            "title": "Resultindex",
+            "default": 0
+          },
+          "minMatches": {
+            "type": "integer",
+            "title": "Minmatches",
+            "default": 8
+          },
+          "preprocess": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Preprocess"
+          },
+          "adaptive": {
+            "type": "boolean",
+            "title": "Adaptive",
+            "default": true
+          },
+          "scales": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Scales"
+          },
+          "sortStrategy": {
+            "type": "string",
+            "enum": [
+              "top_down",
+              "left_right",
+              "center"
+            ],
+            "title": "Sortstrategy",
+            "default": "center"
+          },
+          "annotate": {
+            "type": "boolean",
+            "title": "Annotate",
+            "default": false
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Maxresults",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": [
+          "templateBase64"
+        ],
+        "title": "Orb"
+      },
+      "Roi": {
+        "properties": {
+          "relative_rx": {
+            "type": "integer",
+            "title": "Relative Rx",
+            "default": 0
+          },
+          "relative_ry": {
+            "type": "integer",
+            "title": "Relative Ry",
+            "default": 0
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "width",
+          "height"
+        ],
+        "title": "Roi"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Window": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "handle": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handle"
+          }
+        },
+        "type": "object",
+        "title": "Window"
+      }
+    }
+  }
+}

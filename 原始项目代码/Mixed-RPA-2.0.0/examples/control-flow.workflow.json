@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "workflowName": "控制流示例",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "config": {}
+    },
+    {
+      "id": "v",
+      "type": "set_variable",
+      "position": {
+        "x": 150,
+        "y": 0
+      },
+      "config": {
+        "name": "value",
+        "value": 3
+      }
+    },
+    {
+      "id": "c",
+      "type": "condition",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "config": {
+        "expression": "value >= 3"
+      }
+    },
+    {
+      "id": "y",
+      "type": "log",
+      "position": {
+        "x": 450,
+        "y": -80
+      },
+      "config": {
+        "message": "条件成立"
+      }
+    },
+    {
+      "id": "n",
+      "type": "log",
+      "position": {
+        "x": 450,
+        "y": 80
+      },
+      "config": {
+        "message": "条件不成立"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "source": "s",
+      "target": "v"
+    },
+    {
+      "source": "v",
+      "target": "c"
+    },
+    {
+      "source": "c",
+      "target": "y",
+      "sourceHandle": "true"
+    },
+    {
+      "source": "c",
+      "target": "n",
+      "sourceHandle": "false"
+    }
+  ],
+  "globalVars": {},
+  "config": {}
+}

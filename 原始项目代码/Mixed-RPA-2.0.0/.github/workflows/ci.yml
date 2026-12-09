@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r workflow-service/requirements.txt -r vision-service/requirements-lite.txt
+      - name: Workflow tests
+        working-directory: workflow-service
+        run: pytest tests
+      - name: Vision tests
+        working-directory: vision-service
+        run: pytest tests
+  node:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install
+      - run: npm test
+      - run: npm --workspace browser-service run build
+      - run: npm --workspace frontend exec tsc -- -p tsconfig.json

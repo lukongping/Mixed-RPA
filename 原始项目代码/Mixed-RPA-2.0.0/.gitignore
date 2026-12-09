@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+frontend/dist/
+frontend/release/
+frontend/resources/services/
+.runtime/
+.runtime-build/
+vision-service/models/*
+!vision-service/models/.gitkeep
+.env

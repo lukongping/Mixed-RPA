@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mixed-rpa.local/schema/workflow-2.0.json",
+  "title": "Mixed-RPA Workflow",
+  "description": "Backward-compatible workflow schema. Legacy 1.x files are migrated by Workflow Service before validation.",
+  "type": "object",
+  "required": ["workflowName", "nodes", "connections"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "type": "string", "default": "2.0" },
+    "workflowId": { "type": ["string", "null"] },
+    "workflowName": { "type": "string", "minLength": 1 },
+    "createTime": { "type": ["string", "null"] },
+    "updateTime": { "type": ["string", "null"] },
+    "globalVars": { "type": "object", "default": {} },
+    "variableTypes": {
+      "type": "object",
+      "additionalProperties": { "enum": ["string", "number", "integer", "boolean", "array", "dictionary", "any"] },
+      "default": {}
+    },
+    "assetManifest": { "type": "object", "default": {} },
+    "metadata": { "type": "object", "default": {} },
+    "config": { "$ref": "#/$defs/workflowConfig" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "connections": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "workflowConfig": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "defaultVisionOrder": { "type": "array", "items": { "enum": ["ocr", "orb"] }, "default": ["ocr", "orb"] },
+        "browserHeadless": { "type": "boolean", "default": false },
+        "maxSteps": { "type": "integer", "minimum": 1, "default": 10000 },
+        "ignoreAllDelays": { "type": "boolean", "default": false },
+        "snapshotEnabled": { "type": "boolean", "default": true },
+        "snapshotEveryNodes": { "type": "integer", "minimum": 1, "default": 1 },
+        "logLevel": { "enum": ["debug", "info", "warning", "error"], "default": "info" },
+        "locale": { "type": "string", "default": "zh-CN" },
+        "behaviorProfile": { "type": ["string", "null"] }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" } },
+      "additionalProperties": false
+    },
+    "conditionalBreakpoint": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "variable": { "type": "string", "default": "" },
+        "operator": { "enum": ["equals", "contains", "gt", "gte", "lt", "lte", "truthy", "expression"] },
+        "value": {},
+        "expression": { "type": ["string", "null"] }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "name": { "type": ["string", "null"] },
+        "position": { "$ref": "#/$defs/position" },
+        "config": { "type": "object", "default": {} },
+        "disabled": { "type": "boolean", "default": false },
+        "breakpoint": { "type": "boolean", "default": false },
+        "conditionalBreakpoint": { "$ref": "#/$defs/conditionalBreakpoint" },
+        "note": { "type": ["string", "null"] },
+        "color": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["source", "target"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "sourceHandle": { "type": ["string", "null"] },
+        "targetHandle": { "type": ["string", "null"] }
+      }
+    },
+    "roi": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": true,
+      "properties": {
+        "relative_rx": { "type": "integer" }, "relative_ry": { "type": "integer" },
+        "x": { "type": "integer" }, "y": { "type": "integer" },
+        "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "enum": ["dom", "ocr", "orb"] },
+        "enabled": { "type": "boolean", "default": true },
+        "outputVariable": { "type": "string" },
+        "usePreviousMatchAsRoi": { "type": "boolean", "default": false },
+        "continueOnSuccess": { "type": "boolean", "default": false },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}

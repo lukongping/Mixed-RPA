@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "抖音上滑",
+  "workflowId": "20c8d59b-12a3-46e6-8659-1f8b02ce44c1",
+  "createTime": "2026-08-08T04:02:15.869Z",
+  "updateTime": "2026-08-08T04:02:15.869Z",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "start",
+      "name": "开始",
+      "config": {},
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser_action",
+      "name": "启动浏览器",
+      "config": {
+        "action": "start"
+      },
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n3",
+      "type": "browser_action",
+      "name": "打开抖音",
+      "config": {
+        "action": "navigate",
+        "url": "https://www.douyin.com"
+      },
+      "position": {
+        "x": 520,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4",
+      "type": "delay",
+      "name": "等5秒加载",
+      "config": {
+        "milliseconds": 5000
+      },
+      "position": {
+        "x": 740,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n5",
+      "type": "loop",
+      "name": "无限循环",
+      "config": {
+        "mode": "infinite"
+      },
+      "position": {
+        "x": 960,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n5-1",
+      "type": "delay",
+      "name": "看2秒",
+      "config": {
+        "milliseconds": 2000
+      },
+      "position": {
+        "x": 1000,
+        "y": 200
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n5-2",
+      "type": "browser_action",
+      "name": "上滑",
+      "config": {
+        "action": "drag",
+        "interactionMode": "system",
+        "selector": "body",
+        "deltaX": 0,
+        "deltaY": -500,
+        "dragDurationMs": 800
+      },
+      "position": {
+        "x": 1220,
+        "y": 200
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "source": "start-1",
+      "target": "n2"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5"
+    },
+    {
+      "id": "e5",
+      "source": "n5",
+      "target": "n5-1",
+      "sourceHandle": "body"
+    },
+    {
+      "id": "e6",
+      "source": "n5-1",
+      "target": "n5-2"
+    },
+    {
+      "id": "e7",
+      "source": "n5-2",
+      "target": "n5"
+    }
+  ],
+  "globalVars": {},
+  "variableTypes": {},
+  "config": {
+    "defaultVisionOrder": [
+      "ocr",
+      "orb"
+    ],
+    "browserHeadless": false,
+    "maxSteps": 10000
+  },
+  "assetManifest": {},
+  "metadata": {}
+}

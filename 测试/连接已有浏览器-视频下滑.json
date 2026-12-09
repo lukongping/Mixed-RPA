@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "OCR定位-连接已有浏览器-点击推荐-取消推荐-下滑",
+  "workflowId": "8f3fed21-1f05-4931-af4b-6cf9b52329e7",
+  "createTime": "2026-08-04T18:08:29.402Z",
+  "updateTime": "2026-08-04T18:08:29.402Z",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "start",
+      "name": "开始",
+      "config": {},
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n2",
+      "type": "browser_action",
+      "name": "连接已有浏览器",
+      "config": {
+        "action": "start",
+        "attachMode": true,
+        "cdpEndpoint": "http://127.0.0.1:9222",
+        "enableDebugging": false,
+        "headless": false,
+        "channel": "chrome",
+        "locale": "zh-CN",
+        "maximize": true,
+        "noDefaultViewport": true,
+        "ignoreHTTPSErrors": false
+      },
+      "position": {
+        "x": 320,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n3",
+      "type": "delay",
+      "name": "等2秒",
+      "config": {
+        "milliseconds": 2000,
+        "mode": "fixed"
+      },
+      "position": {
+        "x": 540,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4",
+      "type": "loop",
+      "name": "循环点击",
+      "config": {
+        "mode": "count",
+        "count": 100,
+        "infinite": false
+      },
+      "position": {
+        "x": 760,
+        "y": 100
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "type": "browser_action",
+      "name": "下滑视频（系统鼠标滚轮）",
+      "config": {
+        "action": "scroll_wheel",
+        "interactionMode": "system",
+        "wheelDeltaX": 0,
+        "wheelDeltaY": -10,
+        "clickOffsetX": 0,
+        "clickOffsetY": 0,
+        "mouseCurve": true,
+        "mouseCursorPosition": "window_center",
+        "window": {
+          "title": "抖音 - Google Chrome",
+          "className": ""
+        },
+        "preActionDelay": {
+          "enabled": true,
+          "minMs": 500,
+          "maxMs": 1200
+        },
+        "outputVariable": "scrollResult"
+      },
+      "position": {
+        "x": 940.9429829529112,
+        "y": 286.2164842986725
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    },
+    {
+      "id": "n4-2",
+      "type": "delay",
+      "name": "循环随机间隔（模拟真人观看时间）",
+      "config": {
+        "milliseconds": 3000,
+        "mode": "random",
+        "minMilliseconds": 1500,
+        "maxMilliseconds": 6000
+      },
+      "position": {
+        "x": 1003.5,
+        "y": 148.4
+      },
+      "conditionalBreakpoint": {
+        "enabled": false,
+        "variable": "",
+        "operator": "equals",
+        "value": ""
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "source": "start-1",
+      "target": "n2"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4"
+    },
+    {
+      "id": "e6",
+      "source": "n4-2",
+      "target": "n4"
+    },
+    {
+      "id": "xy-edge__7cca5348-f3a4-4b8f-89f1-8c216e91f949success-n4-2",
+      "source": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "target": "n4-2",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "xy-edge__n4success-7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "source": "n4",
+      "target": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "sourceHandle": "success"
+    }
+  ],
+  "globalVars": {},
+  "variableTypes": {
+    "recommendBtnResult": "object",
+    "cancelRecommendResult": "object",
+    "scrollResult": "object"
+  },
+  "config": {
+    "defaultVisionOrder": [
+      "ocr",
+      "orb"
+    ],
+    "browserHeadless": false,
+    "maxSteps": 10000
+  },
+  "assetManifest": {},
+  "metadata": {
+    "description": "抖音自动化：连接已打开的抖音Chrome窗口 → OCR找到「推荐」按钮点击 → 等待弹窗 → OCR找到「不感兴趣」点击取消推荐 → 系统鼠标滚轮下滑视频 → 循环100次。\n\n【重要前提】：用户需先以调试模式打开 Chrome：\n  chrome.exe --remote-debugging-port=9222\n然后手动打开抖音页面并登录。"
+  }
+}

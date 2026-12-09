@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "workflowName": "混合定位示例",
+  "createTime": "2026-08-03",
+  "nodes": [
+    {
+      "id": "s",
+      "type": "start",
+      "name": "开始",
+      "position": {
+        "x": 60,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "b",
+      "type": "browser_action",
+      "name": "启动浏览器",
+      "position": {
+        "x": 240,
+        "y": 100
+      },
+      "config": {
+        "action": "start",
+        "headless": false
+      }
+    },
+    {
+      "id": "n",
+      "type": "browser_action",
+      "name": "打开页面",
+      "position": {
+        "x": 440,
+        "y": 100
+      },
+      "config": {
+        "action": "navigate",
+        "url": "https://example.com"
+      }
+    },
+    {
+      "id": "v",
+      "type": "vision_action",
+      "name": "混合定位",
+      "position": {
+        "x": 640,
+        "y": 100
+      },
+      "config": {
+        "action": "click",
+        "dom": {
+          "selector": "a"
+        },
+        "retryCount": 1,
+        "roi": {
+          "relative_rx": 0,
+          "relative_ry": 0,
+          "width": 1000,
+          "height": 700
+        },
+        "ocrParam": {
+          "targetText": "More information",
+          "matchMode": "contains",
+          "resultIndex": 0
+        }
+      }
+    },
+    {
+      "id": "l",
+      "type": "log",
+      "name": "完成",
+      "position": {
+        "x": 850,
+        "y": 100
+      },
+      "config": {
+        "message": "完成，策略={{visionResult.strategy}}"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "source": "s",
+      "target": "b"
+    },
+    {
+      "source": "b",
+      "target": "n"
+    },
+    {
+      "source": "n",
+      "target": "v"
+    },
+    {
+      "source": "v",
+      "target": "l"
+    }
+  ],
+  "globalVars": {},
+  "config": {
+    "defaultVisionOrder": [
+      "ocr",
+      "orb"
+    ],
+    "browserHeadless": false,
+    "maxSteps": 1000
+  }
+}

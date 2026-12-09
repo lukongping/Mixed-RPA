@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "抖音上滑（滚轮）",
+  "nodes": [
+    {"id":"start-1","type":"start","name":"开始","position":{"x":100,"y":100},"config":{}},
+    {"id":"n2","type":"browser_action","name":"启动浏览器","position":{"x":300,"y":100},"config":{"action":"start","maximize":true,"noDefaultViewport":true}},
+    {"id":"n3","type":"browser_action","name":"打开抖音","position":{"x":520,"y":100},"config":{"action":"navigate","url":"https://www.douyin.com"}},
+    {"id":"n4","type":"delay","name":"等5秒加载","position":{"x":740,"y":100},"config":{"milliseconds":5000}},
+    {"id":"n5","type":"loop","name":"无限循环","position":{"x":960,"y":100},"config":{"mode":"infinite"}},
+    {"id":"n5-1","type":"delay","name":"看2秒","position":{"x":1000,"y":200},"config":{"milliseconds":2000}},
+    {"id":"n5-2","type":"browser_action","name":"滚轮上滑","position":{"x":1220,"y":200},"config":{"action":"scroll_wheel","interactionMode":"system","selector":"body","wheelDeltaY":-10,"wheelDeltaX":0,"mouseCurve":true,"mouseCursorPosition":"window_center","window":{"title":"抖音 - Google Chrome","className":""}}}
+  ],
+  "connections": [
+    {"id":"e1","source":"start-1","target":"n2"},
+    {"id":"e2","source":"n2","target":"n3"},
+    {"id":"e3","source":"n3","target":"n4"},
+    {"id":"e4","source":"n4","target":"n5"},
+    {"id":"e5","source":"n5","target":"n5-1","sourceHandle":"body"},
+    {"id":"e6","source":"n5-1","target":"n5-2"},
+    {"id":"e7","source":"n5-2","target":"n5"}
+  ],
+  "globalVars": {},
+  "config": {}
+}

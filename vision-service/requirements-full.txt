@@ -1,0 +1,4 @@
+-r requirements-lite.txt
+paddleocr>=2.8,<3
+paddlepaddle>=2.6,<3; platform_machine == "AMD64"
+apted>=1.0,<2

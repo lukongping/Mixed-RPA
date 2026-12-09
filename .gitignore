@@ -1,0 +1,28 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+frontend/dist/
+frontend/release/
+frontend/resources/services/
+.runtime/
+.runtime-build/
+vision-service/models/*
+!vision-service/models/.gitkeep
+.env
+
+# --- 运行时数据（保留 .mixed-rpa/data 的工作流配置，排除运行时环境） ---
+.mixed-rpa/runtime/
+
+# --- IDE / 工具目录 ---
+.trae/
+.playwright/
+
+# --- 构建/调试日志 ---
+_*.log
+_*.txt
+_v*.txt
+_wf_*.txt

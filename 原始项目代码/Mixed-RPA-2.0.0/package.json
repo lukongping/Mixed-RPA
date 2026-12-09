@@ -1,0 +1,17 @@
+{
+  "name": "mixed-rpa-monorepo",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "frontend",
+    "browser-service"
+  ],
+  "scripts": {
+    "build": "npm --workspace browser-service run build && npm --workspace frontend run build",
+    "test": "npm --workspace browser-service run test && npm --workspace frontend run test",
+    "lint": "npm --workspace browser-service run lint && npm --workspace frontend run lint"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

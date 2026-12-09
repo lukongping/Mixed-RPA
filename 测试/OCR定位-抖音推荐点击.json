@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "OCR定位-抖音推荐点击",
+  "nodes": [
+    {"id":"start-1","type":"start","name":"开始","position":{"x":100,"y":100},"config":{}},
+    {"id":"n2","type":"browser_action","name":"启动浏览器","position":{"x":320,"y":100},"config":{"action":"start","maximize":true,"noDefaultViewport":true}},
+    {"id":"n3","type":"browser_action","name":"打开抖音","position":{"x":540,"y":100},"config":{"action":"navigate","url":"https://www.douyin.com"}},
+    {"id":"n4","type":"delay","name":"等5秒加载","position":{"x":760,"y":100},"config":{"milliseconds":5000}},
+    {"id":"n5","type":"loop","name":"循环点击","position":{"x":980,"y":100},"config":{"mode":"count","count":100}},
+    {"id":"n5-1","type":"ocr_locate","name":"OCR找“推荐”","position":{"x":1020,"y":200},"config":{"action":"click","roiMode":"window","window":{"title":"Chrome"},"ocrParam":{"targetText":"推荐","matchMode":"contains","language":"ch","resultIndex":0,"minConfidence":0.7}}},
+    {"id":"n5-2","type":"delay","name":"隔10秒再点","position":{"x":1240,"y":200},"config":{"milliseconds":10000}}
+  ],
+  "connections": [
+    {"id":"e1","source":"start-1","target":"n2"},
+    {"id":"e2","source":"n2","target":"n3"},
+    {"id":"e3","source":"n3","target":"n4"},
+    {"id":"e4","source":"n4","target":"n5"},
+    {"id":"e5","source":"n5","target":"n5-1","sourceHandle":"body"},
+    {"id":"e6","source":"n5-1","target":"n5-2"},
+    {"id":"e7","source":"n5-2","target":"n5"}
+  ],
+  "globalVars": {},
+  "config": {}
+}

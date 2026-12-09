@@ -1,0 +1,506 @@
+{
+  "project": "Mixed-RPA",
+  "version": "2.0.0",
+  "releaseDate": "2026-08-03",
+  "license": "AGPL-3.0-or-later",
+  "schemaVersion": "2.0",
+  "fileCount": 99,
+  "manifestNote": "DELIVERY_MANIFEST.json is excluded from its own hash list.",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 123,
+      "sha256": "09b2ad8417cfb1824bb887df4e38e249a4451ef83a39694ca3fd0a8ca1c86436"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 817,
+      "sha256": "bab95cce6da9ecdc6a9cc2a409e473f2c2dd155d5d286d3f1f00eaf4fba95cd8"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 217,
+      "sha256": "b550b2f4bcc6d89335e08fa20983c8b197741e89f4dec0f1a7c8b3dff3cec659"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1762,
+      "sha256": "6a8c89096c07d14a401742be3a36a62b2a115969c460b6bca9c3868409f69869"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 478,
+      "sha256": "465997221a62875187cbdadcfcf2514d8aefdfc8d1d9c4caa33fefff565033ee"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4797,
+      "sha256": "9590e93b093a6f8c1e7baa32e3f30f5464ba97c591a9c045a4161bc0beeda4e1"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "bytes": 1394,
+      "sha256": "65b16d39b1bfa394b6889cf97bd86046b94fc688504d37a2815382911579f78c"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 55,
+      "sha256": "95e7b96367c9effbf4f2130e123514020a93769995b093adfbcea666e7e18f4a"
+    },
+    {
+      "path": "browser-service/eslint.config.js",
+      "bytes": 19,
+      "sha256": "d7076912d1c9786ca76231a2a77cef475b7fafbe4950a8ecc430af171422993c"
+    },
+    {
+      "path": "browser-service/package.json",
+      "bytes": 610,
+      "sha256": "a5e6aa351e9b1c66bd6b154ab4170642264bd58ccc1dabce69a4b6173c85fc7b"
+    },
+    {
+      "path": "browser-service/src/index.ts",
+      "bytes": 7061,
+      "sha256": "91dc6a495e1e0f3aeed5b82e5184b0698e5a12e57c787a9a60513ba9ff86b665"
+    },
+    {
+      "path": "browser-service/src/manager.test.ts",
+      "bytes": 244,
+      "sha256": "6f9ed6c1eff348c8518586933ebf0480c6a9d60e3d64fa1b3b88da0b4d8943eb"
+    },
+    {
+      "path": "browser-service/src/manager.ts",
+      "bytes": 10269,
+      "sha256": "bba9035d69bc20c96cc5eb2b5e864cac2be1f3328593b0f8cce69360ccfe5eec"
+    },
+    {
+      "path": "browser-service/tsconfig.json",
+      "bytes": 205,
+      "sha256": "0494c0c204a81a308b385b758edacf5b85a1aa083b821b0ac82301daea53fdf8"
+    },
+    {
+      "path": "docs/API.md",
+      "bytes": 1764,
+      "sha256": "8be87ea9fcd9f488ac392a4cd7a2c030efa0bf78c41d5b166515514f1e321c90"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 867,
+      "sha256": "30abf8cc410e11d2566d9010049034bce07268f35c01473dc2d7f15e66004a6f"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes": 1724,
+      "sha256": "a1fbcf90b068254d82e4724f857c65792058605b4842fa9a2f5c06d9a7b1c726"
+    },
+    {
+      "path": "docs/FEATURE_MATRIX.md",
+      "bytes": 1536,
+      "sha256": "88590e892fb24a3333974e80b215a4e26177a59ead47c94eaa0f6e0f7c03c0d0"
+    },
+    {
+      "path": "docs/PLUGIN_SDK.md",
+      "bytes": 813,
+      "sha256": "609f3435282eac41f138fb4c700923d6fff23458a3b0bd5345438b14b3ec74c2"
+    },
+    {
+      "path": "docs/RISK.md",
+      "bytes": 1050,
+      "sha256": "2bddcdaeff599da2b22b0ee23ff9b5aa2c603fff3e759e00440f68bca9c880f0"
+    },
+    {
+      "path": "docs/V2_IMPLEMENTATION.md",
+      "bytes": 2394,
+      "sha256": "d2ee827cf76ef7f9a0fe7f3660b4a2b685545f1e7634bb142fb81f50ff2419b6"
+    },
+    {
+      "path": "docs/openapi-vision.json",
+      "bytes": 22959,
+      "sha256": "52cc9cf76f3cb87029f0a0bf13ff96eb3dafa21a3c6357f865baed94b2bcefe7"
+    },
+    {
+      "path": "docs/openapi-workflow.json",
+      "bytes": 55967,
+      "sha256": "fc1f80cb61daea40ae3bab149043cc9a2b5f5db706e8f77551f91922b837d005"
+    },
+    {
+      "path": "examples/control-flow.workflow.json",
+      "bytes": 1274,
+      "sha256": "111ac4cfcc49ffd49e57cb2e2c5c9569bfa149b6d47702da3cdcfc1719e426e8"
+    },
+    {
+      "path": "examples/mixed-location.workflow.json",
+      "bytes": 1936,
+      "sha256": "4d2169ec852a9d71fafb34ec4fff77137dfd60d712e489692085d03e3ed726c5"
+    },
+    {
+      "path": "examples/v2-nested-location.workflow.json",
+      "bytes": 2011,
+      "sha256": "fabb57bbeeebdd843b12a4f6f991d4238084b13bf529977fde141d347c59f7e3"
+    },
+    {
+      "path": "examples/v2-parallel-monitor.workflow.json",
+      "bytes": 1380,
+      "sha256": "163d62bd1488b51eedc6581a3531d789f96f3908b96cfe9b832642e8fa1b8384"
+    },
+    {
+      "path": "frontend/electron/main.ts",
+      "bytes": 3865,
+      "sha256": "d8866970d7a6141740d6cd256164f549e639054003910d3c7ec04c13937aa33f"
+    },
+    {
+      "path": "frontend/electron/preload.ts",
+      "bytes": 284,
+      "sha256": "c0b02afa2f9d20442f5134b7c0cc44c9ee7b94ea933ba996e6da9bdd9533e4cd"
+    },
+    {
+      "path": "frontend/electron/tsconfig.json",
+      "bytes": 185,
+      "sha256": "521d0cf7b893b9d5214f026504165873d38feeafd0972f05b8a5cd4e560fef3a"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "bytes": 19,
+      "sha256": "d7076912d1c9786ca76231a2a77cef475b7fafbe4950a8ecc430af171422993c"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 253,
+      "sha256": "19f60f0767fff2f414fcad73f7c8b3df7db6cb9937ba7f7fd14a1c15f475620d"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1556,
+      "sha256": "0f2cfb360b209a30d39215cbf69930fd577544cb65f73ed522c7e6044b820954"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 23750,
+      "sha256": "83e3ac71d37abbd1e6f7e8d464bd888ac299c2d9cdccba0d1248d484cf9b3839"
+    },
+    {
+      "path": "frontend/src/RpaNode.tsx",
+      "bytes": 1101,
+      "sha256": "8c6788584e72d3382e5e1bf190e0023ed8215b93d77244848f8b69ec560904ec"
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "bytes": 3959,
+      "sha256": "7b0af4733134ae3e750ea432bd1bc917e9e2c569c67cfd22082218897bb51af1"
+    },
+    {
+      "path": "frontend/src/i18n.ts",
+      "bytes": 798,
+      "sha256": "3af533fb52ff46e3dd44e135bf8e8d5ebf343f4edd1beca15d62f8e2d2b498d4"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 201,
+      "sha256": "80e97b0d6b7606d1d4f893a7b2535ecfa11a564ead3dd2a46c449ed5a061cf2c"
+    },
+    {
+      "path": "frontend/src/store.test.ts",
+      "bytes": 181,
+      "sha256": "55104fa3b1d78fb434dc949985661bad336f8cda57be8af9b0929e4bed659850"
+    },
+    {
+      "path": "frontend/src/store.ts",
+      "bytes": 11156,
+      "sha256": "828f2c5a0833eb37d92d3b36ccb9c3baedcfb195ef12410a237d5d257184d8bc"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "bytes": 5425,
+      "sha256": "fde31bedcd590cd4d1c74737026fe0b24a0e1ecfb46225413bce5c5ed4e36a02"
+    },
+    {
+      "path": "frontend/src/types.ts",
+      "bytes": 1374,
+      "sha256": "e53e6b9e499aa4787eb30285ae95b3d0f49dfeb7860729dcdf1ba0434aa34540"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "bytes": 266,
+      "sha256": "8d3e04c0b5edd67aee24ae898ba8ba5beefc42cae19d3fbfaf86385f2917fb12"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 257,
+      "sha256": "140d7aaf6b642b571fb9d41bd53dda69b67022b3cd21a5f85c8566c3456ab3b0"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 131,
+      "sha256": "5ae55af3b4eabd2818f5b161a4c3d935c304a679eed45687163b2de04869f0fb"
+    },
+    {
+      "path": "package.json",
+      "bytes": 477,
+      "sha256": "3ce679d056c485bfcadbaf72b1cbf9ae70659ed627fd3636f77cebfbaabe8f4c"
+    },
+    {
+      "path": "plugins/README.md",
+      "bytes": 127,
+      "sha256": "8b24f2918252ccae4f5228942ed56afc4e128587ec419cc28440422a60c1bbba"
+    },
+    {
+      "path": "plugins/examples/uppercase.py",
+      "bytes": 370,
+      "sha256": "2657e374b71b899e3d76644c04c99161b2d1cb32fe8fb041b67c545459e619a8"
+    },
+    {
+      "path": "scripts/bootstrap.ps1",
+      "bytes": 614,
+      "sha256": "5d69b2a0a8c65db672bbfb94750b5ba5d955118e2f9f5f62fdd9bbcc34aa1166"
+    },
+    {
+      "path": "scripts/build.ps1",
+      "bytes": 221,
+      "sha256": "a48d5dd6f3e7483e683061e5fe0583396692b6e44b968ba5898fc207225ed602"
+    },
+    {
+      "path": "scripts/dev.ps1",
+      "bytes": 658,
+      "sha256": "88defa701500ced4e2217dc60fa1742cb4920d23027d4d0c649c4c5d0d1462d6"
+    },
+    {
+      "path": "scripts/package-portable.ps1",
+      "bytes": 1858,
+      "sha256": "eafb9a97418ede0bbfe69847a47d8a58ddeef257328dad0e9d1f492e7a5608f5"
+    },
+    {
+      "path": "scripts/packaging-requirements.txt",
+      "bytes": 18,
+      "sha256": "2a667cadca95494bad98d076887b63a3ccdce25756f04e5fbacc587aee5d1e0c"
+    },
+    {
+      "path": "scripts/test.ps1",
+      "bytes": 457,
+      "sha256": "9e05c8aaa3fffac62532a2e9a5a2cb3a96e1032d11cf951dd5b867c6bc51df53"
+    },
+    {
+      "path": "shared/schema/workflow.schema.json",
+      "bytes": 4743,
+      "sha256": "627f73028c9892801e736909d0f0334278d1cfe383b20133bbc491a3310668dd"
+    },
+    {
+      "path": "vision-service/app/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vision-service/app/capture.py",
+      "bytes": 4417,
+      "sha256": "0bd352db7e8673967af28881c656553b8bed837456f658b49c4e79619d50ce19"
+    },
+    {
+      "path": "vision-service/app/input.py",
+      "bytes": 2435,
+      "sha256": "cfe092dfcbe0ca79f5b9036d160022f48fd80b538c1113862c95a009f1964dc5"
+    },
+    {
+      "path": "vision-service/app/main.py",
+      "bytes": 4961,
+      "sha256": "b3250596c837a980e98151d4fe759aa8aa05d0dfed21fd048a2cca8735fd06c2"
+    },
+    {
+      "path": "vision-service/app/model_manager.py",
+      "bytes": 1715,
+      "sha256": "ac2de14eb7887c67fda946ad60ab311426cc06d99accbc56f7beab5a1c30c760"
+    },
+    {
+      "path": "vision-service/app/models.py",
+      "bytes": 2413,
+      "sha256": "76b9e2bef1e4c8d2daee8c7c1dc5f8ace2aa8fdfdf4c16dabc6dd3c8eec5e961"
+    },
+    {
+      "path": "vision-service/app/ocr.py",
+      "bytes": 3608,
+      "sha256": "f991040f4a6b21df0327f6bcd438006d895e70bb72ca7fbec196ed3a92989127"
+    },
+    {
+      "path": "vision-service/app/orb.py",
+      "bytes": 4727,
+      "sha256": "6835c8c67a2de62a5d368caca4dc2a9aca8e24fda47926294d7153e300d9b487"
+    },
+    {
+      "path": "vision-service/app/platform.py",
+      "bytes": 947,
+      "sha256": "9cf0292cd6d96511a785e44d3d8caa136e46745897dc67684e2bee56cb783495"
+    },
+    {
+      "path": "vision-service/models/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vision-service/requirements-full.txt",
+      "bytes": 93,
+      "sha256": "ab21e2bcb48787835d4e3cd1955edb5a1d20f67e9588e4a795e3b39ab5886cd3"
+    },
+    {
+      "path": "vision-service/requirements-lite.txt",
+      "bytes": 207,
+      "sha256": "8c98b71897b8c4e1aa98d84f7d229a975cbc5497d112eaa9a89340fc61bfbd5f"
+    },
+    {
+      "path": "vision-service/run.py",
+      "bytes": 154,
+      "sha256": "944ab3ede6704330a7f9d928096fbc430d5a20574eb5b007be4ba334a3c6427a"
+    },
+    {
+      "path": "vision-service/tests/test_orb.py",
+      "bytes": 369,
+      "sha256": "33db6b23715a1aa2ab278717dfbe37921719ec7f8d1c22fc2647db81beecaa3a"
+    },
+    {
+      "path": "vision-service/tests/test_v2_features.py",
+      "bytes": 1044,
+      "sha256": "b08bc1daf9ac90666b3ad1b39c55fd9836e4301cc918795d503a2427917c6991"
+    },
+    {
+      "path": "vision-service/vision.spec",
+      "bytes": 1004,
+      "sha256": "244908e5b0bf6ec0f0c1b44c18ffe8d5230d1dfaf9e61d15960a6d9fe91f4d0b"
+    },
+    {
+      "path": "workflow-service/app/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "workflow-service/app/ai_assistant.py",
+      "bytes": 4009,
+      "sha256": "eb6fe6c6dd3e4f60e3b9684900a07356c7c0284eeae0c7bf716a145ddfbb8dbf"
+    },
+    {
+      "path": "workflow-service/app/assets.py",
+      "bytes": 6130,
+      "sha256": "8c8dd52d89ea7c34a8990fd2798b7cb439b3e6b06aa6c2f7e7242f66fe9c0f16"
+    },
+    {
+      "path": "workflow-service/app/clients.py",
+      "bytes": 1154,
+      "sha256": "7062c5fd261b97e17e6b6454bebc59eebc19319e57cfe12b3ff9d0769ed2658a"
+    },
+    {
+      "path": "workflow-service/app/config.py",
+      "bytes": 1144,
+      "sha256": "2415013860119f10ffa05fc69e33797237e3a59bd85ccdea0784b92c872dee37"
+    },
+    {
+      "path": "workflow-service/app/distributed.py",
+      "bytes": 1284,
+      "sha256": "c0688e5ddccd0dcd8353debf0e6d5c301d0b261e7e9bc1ed54edec68798618d5"
+    },
+    {
+      "path": "workflow-service/app/errors.py",
+      "bytes": 1022,
+      "sha256": "597e83cf347b9a8de2f086c2463f130cb200cff95deb6a888c078cc8b8bc99f8"
+    },
+    {
+      "path": "workflow-service/app/events.py",
+      "bytes": 499,
+      "sha256": "4afd60ef79a5118ee51930117aaf29e5b4557cfe2d3aa799b8d791ce030fe562"
+    },
+    {
+      "path": "workflow-service/app/expression.py",
+      "bytes": 5845,
+      "sha256": "a7815068008a92b736ddabb8d3257d345c5bbfc543b32730cea07c27c6e204e8"
+    },
+    {
+      "path": "workflow-service/app/logging_store.py",
+      "bytes": 1210,
+      "sha256": "1f598e34f2538a136f7f717c7583892505ef5c5a3b230f0b79a350896dafd658"
+    },
+    {
+      "path": "workflow-service/app/main.py",
+      "bytes": 11021,
+      "sha256": "c2f854cfb7c037153442b80fdae9bc197bf9a5e035344f0967187671d2508d3d"
+    },
+    {
+      "path": "workflow-service/app/metrics.py",
+      "bytes": 1587,
+      "sha256": "955029babd848557c07ab0fbd6fad961c4b2b4024d66429ffd01b31824fe1654"
+    },
+    {
+      "path": "workflow-service/app/migrations.py",
+      "bytes": 2860,
+      "sha256": "c3dd4d9fc38c35550a356a8aee5a5c26a84a3158e4e85aa97ae8ea588d63dc2c"
+    },
+    {
+      "path": "workflow-service/app/models.py",
+      "bytes": 4244,
+      "sha256": "f9865c320a85607774614207d55550ab79a5ce2db5363278e45ed5f5aad7789f"
+    },
+    {
+      "path": "workflow-service/app/nodes.py",
+      "bytes": 27755,
+      "sha256": "9872188008bab0017f4d50bfce6e95b522718d0780061859ea887caf0e4b6425"
+    },
+    {
+      "path": "workflow-service/app/plugins.py",
+      "bytes": 2900,
+      "sha256": "296bea4ad41ca9c1338066679ec9a8a1e918e79cde115ba5a9ff6463def525af"
+    },
+    {
+      "path": "workflow-service/app/runtime.py",
+      "bytes": 13006,
+      "sha256": "0c3ae383c4f0d1937fd728f786424ac1ae35d8d771334c08bee502721a47129b"
+    },
+    {
+      "path": "workflow-service/app/sandbox_runner.py",
+      "bytes": 2176,
+      "sha256": "7919d80bf791d18a65c6a3cca3c90c7c445fd1aa7c6165af7dd5422677a4cba0"
+    },
+    {
+      "path": "workflow-service/app/scheduler.py",
+      "bytes": 6391,
+      "sha256": "ff4a12048c419c4f5f7d159c36f94d3fd7abbde779e0f9eda0534d06971c07ec"
+    },
+    {
+      "path": "workflow-service/app/security.py",
+      "bytes": 2071,
+      "sha256": "67139b0240df0516ec008c96d04702b7c4d457be45b5b2b3e197a574e212ea81"
+    },
+    {
+      "path": "workflow-service/app/snapshots.py",
+      "bytes": 1589,
+      "sha256": "9c0a8c4569b9949f22b72f142499934488a755847dd161422f3d683a39776948"
+    },
+    {
+      "path": "workflow-service/app/versioning.py",
+      "bytes": 3091,
+      "sha256": "ba9f4cfc60e2bcd528c267aa62a5bf2010edff88c6d987e087efbf04fd418249"
+    },
+    {
+      "path": "workflow-service/cli.py",
+      "bytes": 2632,
+      "sha256": "9724237ee7cb168c853300e7bfaa43575ee52c19ecc0843d4c394d16b15fd9e9"
+    },
+    {
+      "path": "workflow-service/requirements.txt",
+      "bytes": 217,
+      "sha256": "583eb32ced29de6e85ef4ab65104f7a015e886b9c0415ca9c70208c2a5de1f71"
+    },
+    {
+      "path": "workflow-service/run.py",
+      "bytes": 158,
+      "sha256": "9790cc94bfa792fa85da3d7fef95f64359a2079281a816c7ff9cea433e1494b8"
+    },
+    {
+      "path": "workflow-service/tests/test_core.py",
+      "bytes": 957,
+      "sha256": "8f4c9be5b72ed480afb9a119c4db9cdabdcac773c93c967fdfd5f8f119383663"
+    },
+    {
+      "path": "workflow-service/tests/test_v2_features.py",
+      "bytes": 6642,
+      "sha256": "236a1b6978da62a11d903c680b815218a4d4fe5bf4a78efbba0719e95dabc95e"
+    },
+    {
+      "path": "workflow-service/workflow.spec",
+      "bytes": 441,
+      "sha256": "a187d34a0a3497bcc7b1deb3cbc7fbc5eb020c5891f8e2572b464775980555ff"
+    }
+  ]
+}

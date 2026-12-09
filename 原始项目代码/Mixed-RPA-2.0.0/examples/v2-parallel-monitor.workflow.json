@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0",
+  "workflowId": "example-v2-parallel-monitor",
+  "workflowName": "并行业务与弹窗监控示例",
+  "nodes": [
+    { "id": "start", "type": "start", "name": "开始", "position": { "x": 80, "y": 180 }, "config": {} },
+    { "id": "parallel", "type": "parallel", "name": "并行执行", "position": { "x": 300, "y": 180 }, "config": { "mode": "all", "branches": [{ "startNodeId": "business" }, { "startNodeId": "monitor" }], "joinNodeId": "join", "mergeStrategy": "namespace" } },
+    { "id": "business", "type": "advanced_wait", "name": "等待业务API", "position": { "x": 550, "y": 80 }, "config": { "kind": "response", "urlPattern": "/api/complete", "timeoutMs": 30000 } },
+    { "id": "monitor", "type": "browser_action", "name": "关闭通用弹窗", "position": { "x": 550, "y": 280 }, "config": { "action": "auto_close_popups", "keywords": ["关闭", "取消", "稍后", "No thanks"] } },
+    { "id": "join", "type": "log", "name": "汇合", "position": { "x": 830, "y": 180 }, "config": { "message": "并行分支完成" } }
+  ],
+  "connections": [
+    { "source": "start", "target": "parallel" },
+    { "source": "parallel", "target": "join" },
+    { "source": "business", "target": "join" },
+    { "source": "monitor", "target": "join" }
+  ],
+  "globalVars": {},
+  "config": { "defaultVisionOrder": ["ocr", "orb"], "maxSteps": 10000 }
+}

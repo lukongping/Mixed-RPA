@@ -1,0 +1,1 @@
+import{contextBridge,ipcRenderer}from'electron';contextBridge.exposeInMainWorld('mixedRpa',{openWorkflow:()=>ipcRenderer.invoke('workflow:open'),saveWorkflow:(content:string,path?:string)=>ipcRenderer.invoke('workflow:save',content,path),pickRoi:()=>ipcRenderer.invoke('roi:pick')});

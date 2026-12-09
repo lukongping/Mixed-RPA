@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "2.0",
+  "workflowId": "example-v2-nested-location",
+  "workflowName": "ORB区域内OCR嵌套示例",
+  "nodes": [
+    { "id": "start", "type": "start", "name": "开始", "position": { "x": 80, "y": 160 }, "config": {} },
+    {
+      "id": "locate",
+      "type": "vision_action",
+      "name": "先找列表卡片再识别文字",
+      "position": { "x": 320, "y": 160 },
+      "color": "#8b5cf6",
+      "config": {
+        "action": "click",
+        "roiMode": "window",
+        "roi": { "relative_rx": 80, "relative_ry": 120, "width": 1200, "height": 700 },
+        "excludeRois": [{ "x": 900, "y": 0, "width": 300, "height": 120, "coordinateSpace": "roi" }],
+        "strategies": [
+          { "type": "orb", "enabled": true, "outputVariable": "cardImage", "continueOnSuccess": true },
+          { "type": "ocr", "enabled": true, "outputVariable": "cardText", "usePreviousMatchAsRoi": true }
+        ],
+        "orbParam": { "assetId": "replace-with-asset-id", "threshold": 0.7, "maxFeature": 900 },
+        "ocrParam": { "targetText": "处理", "matchMode": "contains", "language": "ch", "customDictionary": ["处理中", "处理完成"] },
+        "preActionDelay": { "enabled": true, "minMs": 120, "maxMs": 380 },
+        "pressDurationMinMs": 45,
+        "pressDurationMaxMs": 140
+      }
+    },
+    { "id": "done", "type": "log", "name": "输出结果", "position": { "x": 600, "y": 160 }, "config": { "message": "OCR={{cardText.text}} ORB置信度={{cardImage.confidence}}" } }
+  ],
+  "connections": [
+    { "source": "start", "target": "locate" },
+    { "source": "locate", "target": "done" }
+  ],
+  "globalVars": {},
+  "variableTypes": { "cardImage": "dictionary", "cardText": "dictionary" },
+  "config": { "defaultVisionOrder": ["ocr", "orb"], "maxSteps": 10000, "snapshotEnabled": true, "ignoreAllDelays": false },
+  "metadata": { "behaviorProfiles": { "quick": { "enabled": true, "minMs": 20, "maxMs": 80 }, "stealth": { "enabled": true, "minMs": 250, "maxMs": 900 } } }
+}

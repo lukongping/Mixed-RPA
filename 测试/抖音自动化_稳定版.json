@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "2.0",
+  "workflowName": "抖音自动化_稳定版",
+  "workflowId": "8c4fed21-1f05-4931-af4b-6cf9b52329e8",
+  "createTime": "2026-08-05T00:00:00.000Z",
+  "updateTime": "2026-08-05T00:00:00.000Z",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "start",
+      "name": "开始",
+      "config": {},
+      "position": { "x": 100, "y": 100 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "n2",
+      "type": "browser_action",
+      "name": "连接已有浏览器",
+      "config": {
+        "action": "start",
+        "attachMode": true,
+        "cdpEndpoint": "http://127.0.0.1:9222",
+        "enableDebugging": false,
+        "headless": false,
+        "channel": "chrome",
+        "locale": "zh-CN",
+        "maximize": true,
+        "noDefaultViewport": true,
+        "ignoreHTTPSErrors": false
+      },
+      "position": { "x": 320, "y": 100 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "n3",
+      "type": "delay",
+      "name": "等待页面加载",
+      "config": {
+        "milliseconds": 2000,
+        "mode": "fixed"
+      },
+      "position": { "x": 540, "y": 100 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "n4",
+      "type": "loop",
+      "name": "循环浏览",
+      "config": {
+        "mode": "count",
+        "count": 100,
+        "infinite": false
+      },
+      "position": { "x": 760, "y": 100 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "n4-1",
+      "type": "dom_locate",
+      "name": "点击推荐",
+      "config": {
+        "action": "click",
+        "dom": {
+          "selector": "div.tab-recommend",
+          "timeoutMs": 5000
+        },
+        "outputVariable": "recommendBtnResult",
+        "preActionDelay": {
+          "enabled": true,
+          "minMs": 300,
+          "maxMs": 800
+        }
+      },
+      "position": { "x": 491.9, "y": 295.4 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "type": "delay",
+      "name": "等待页面切换",
+      "config": {
+        "mode": "fixed",
+        "milliseconds": 1500
+      },
+      "position": { "x": 684.5, "y": 306 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "type": "browser_action",
+      "name": "下滑视频",
+      "config": {
+        "action": "scroll",
+        "interactionMode": "dom",
+        "scrollDirection": "down",
+        "scrollAmount": 800,
+        "outputVariable": "scrollResult",
+        "preActionDelay": {
+          "enabled": true,
+          "minMs": 500,
+          "maxMs": 1200
+        }
+      },
+      "position": { "x": 879.5, "y": 306.9 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    },
+    {
+      "id": "n4-2",
+      "type": "delay",
+      "name": "循环间隔",
+      "config": {
+        "milliseconds": 3000,
+        "mode": "random",
+        "minMilliseconds": 2000,
+        "maxMilliseconds": 5000
+      },
+      "position": { "x": 1003.5, "y": 148.4 },
+      "conditionalBreakpoint": { "enabled": false, "variable": "", "operator": "equals", "value": "" }
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "source": "start-1",
+      "target": "n2"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n4-1",
+      "sourceHandle": "body"
+    },
+    {
+      "id": "e5",
+      "source": "n4-1",
+      "target": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "e6",
+      "source": "208ff5be-f0d7-4946-a5ad-037536baac06",
+      "target": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "e7",
+      "source": "7cca5348-f3a4-4b8f-89f1-8c216e91f949",
+      "target": "n4-2",
+      "sourceHandle": "success"
+    },
+    {
+      "id": "e8",
+      "source": "n4-2",
+      "target": "n4"
+    }
+  ],
+  "globalVars": {},
+  "variableTypes": {
+    "recommendBtnResult": "object",
+    "scrollResult": "object"
+  },
+  "config": {
+    "defaultVisionOrder": ["dom", "ocr"],
+    "browserHeadless": false,
+    "maxSteps": 10000
+  },
+  "assetManifest": {},
+  "metadata": {
+    "description": "抖音自动化（稳定版）：连接已打开的抖音Chrome窗口 → DOM定位点击「推荐」按钮 → 等待页面切换 → DOM滚动下滑视频 → 循环100次。\n\n【优势】全部使用DOM操作，比OCR更稳定。\n【前提】需先以调试模式打开 Chrome：chrome.exe --remote-debugging-port=9222"
+  }
+}
